@@ -1,11 +1,5 @@
-import {
-  Injectable,
-  inject,
-} from '@angular/core';
-import {
-  ActivatedRouteSnapshot,
-  ResolveFn,
-} from '@angular/router';
+import { Injectable, inject } from '@angular/core';
+import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import {
@@ -22,12 +16,13 @@ export class ProductResolver {
 
   resolve(route: ActivatedRouteSnapshot): Observable<DaffProductDriverResponse> {
     const fullUrl = route.pathFromRoot
-      .map(segment => segment.url.map(urlSegment => urlSegment.path).join('/'))
-      .filter(path => path.length > 0)
+      .map((segment) => segment.url.map((urlSegment) => urlSegment.path).join('/'))
+      .filter((path) => path.length > 0)
       .join('/');
     return this.productDriver.getByUrl(fullUrl || '/');
   }
 }
 
-export const productResolver: ResolveFn<DaffProductDriverResponse> =
-  (route: ActivatedRouteSnapshot) => inject(ProductResolver).resolve(route);
+export const productResolver: ResolveFn<DaffProductDriverResponse> = (
+  route: ActivatedRouteSnapshot,
+) => inject(ProductResolver).resolve(route);

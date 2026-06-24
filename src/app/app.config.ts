@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -11,14 +11,18 @@ import { provideDaffNavigationInMemoryDriver } from '@daffodil/navigation/driver
 import { provideDaffExternalRouterInMemoryDriver } from '@daffodil/external-router/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
+  providers: [
+    provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
     provideExternalRouter(),
     provideVercelImageLoader('https://assets.daff.io', { quality: 25, defaultWidth: 256 }),
-    provideDaffInMemoryDriver({ apiBase: 'daff-in-memory-web-api', passThroughUnknownRequests: true }),
+    provideDaffInMemoryDriver({
+      apiBase: 'daff-in-memory-web-api',
+      passThroughUnknownRequests: true,
+    }),
     provideDaffProductInMemoryDriver(),
     provideDaffNavigationInMemoryDriver(),
-    provideDaffExternalRouterInMemoryDriver()]
+    provideDaffExternalRouterInMemoryDriver(),
+  ],
 };

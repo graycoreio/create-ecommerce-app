@@ -1,13 +1,5 @@
-import {
-  Injectable,
-  inject,
-} from '@angular/core';
-import {
-  Observable,
-  Subject,
-  merge,
-  EMPTY,
-} from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { Observable, Subject, merge, EMPTY } from 'rxjs';
 import {
   map,
   startWith,
@@ -17,15 +9,9 @@ import {
   distinctUntilChanged,
 } from 'rxjs/operators';
 
-import {
-  DaffDevToolsConfigService,
-  DaffDriverConfig,
-} from '@daffodil/dev-tools';
+import { DaffDevToolsConfigService, DaffDriverConfig } from '@daffodil/dev-tools';
 import { DaffProduct } from '@daffodil/product';
-import {
-  DaffProductDriver,
-  DaffProductServiceInterface,
-} from '@daffodil/product/driver';
+import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product/driver';
 
 export interface ProductListState {
   data: DaffProduct[];
@@ -44,15 +30,12 @@ export class ProductListStateService {
   private createStateObservable(): Observable<ProductListState> {
     const driverChanges$ = this.devToolsConfig
       ? this.devToolsConfig.getDriverConfig('@daffodil/driver').pipe(
-        filter((config): config is DaffDriverConfig => !!config),
-        distinctUntilChanged((a, b) => a.currentDriver === b.currentDriver),
-      )
+          filter((config): config is DaffDriverConfig => !!config),
+          distinctUntilChanged((a, b) => a.currentDriver === b.currentDriver),
+        )
       : EMPTY;
 
-    const triggers$ = merge(
-      driverChanges$,
-      this.retryTrigger$,
-    ).pipe(startWith(null));
+    const triggers$ = merge(driverChanges$, this.retryTrigger$).pipe(startWith(null));
 
     return triggers$.pipe(
       switchMap(() =>
